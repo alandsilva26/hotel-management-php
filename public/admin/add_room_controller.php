@@ -23,6 +23,13 @@
 
     $room_image = $_FILES["room_image"]["name"];
 
+    $allowed_ext = array("jpg", "jpeg", "png", "gif", "webp", "bmp");
+    $file_ext = strtolower(pathinfo($_FILES["room_image"]["name"], PATHINFO_EXTENSION));
+    if (!in_array($file_ext, $allowed_ext)) {
+        sendJson("Invalid image file type", 1, "room_image");
+        return;
+    }
+
     $target_dir =  $target_dir = ROOT . DIRECTORY_SEPARATOR . "media" . DIRECTORY_SEPARATOR . "images" . DIRECTORY_SEPARATOR .  "rooms" . DIRECTORY_SEPARATOR;
     $target_file = $target_dir . basename($_FILES["room_image"]["name"]);
     
